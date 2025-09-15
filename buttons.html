@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Result</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 20px; }
+    h1 { background: purple; color: white; padding: 15px; }
+    .row { display: flex; justify-content: center; align-items: center; gap: 50px; margin: 15px 0; }
+    .btn { background: purple; color: white; border: none; padding: 10px 20px; font-size: 18px; cursor: pointer; border-radius: 6px; }
+    .btn:hover { background: darkviolet; }
+    .value { font-size: 22px; color: green; font-weight: bold; }
+    .result { background: lightgreen; padding: 20px; margin-top: 30px; font-size: 18px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Attendance Calculator</h1>
+  <img src="classroom.jpg" width="300"><br><br>
+
+  <div class="row">
+    <button class="btn" onclick="update('total', -1)">-</button>
+    <div>
+      <p>Total Classes</p>
+      <p id="totalVal" class="value">0</p>
+    </div>
+    <button class="btn" onclick="update('total', 1)">+</button>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="update('present', -1)">-</button>
+    <div>
+      <p>Present</p>
+      <p id="presentVal" class="value">0</p>
+    </div>
+    <button class="btn" onclick="update('present', 1)">+</button>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="update('desired', -1)">-</button>
+    <div>
+      <p>Desired %</p>
+      <p id="desiredVal" class="value">0</p>
+    </div>
+    <button class="btn" onclick="update('desired', 1)">+</button>
+  </div>
+
+  <div class="result" id="resultBox"></div>
+
+  <script>
+    let total = parseFloat(localStorage.getItem("total")) || 0;
+    let present = parseFloat(localStorage.getItem("present")) || 0;
+    let desired = parseFloat(localStorage.getItem("desired")) || 0;
+
+    function refreshUI() {
+      document.getElementById("totalVal").innerText = total;
+      document.getElementById("presentVal").innerText = present;
+      document.getElementById("desiredVal").innerText = desired;
+
+      if (total === 0) {
+        document.getElementById("resultBox").innerHTML = "⚠️ Please enter total classes.";
+        return;
+      }
+
+      let absent = total - present;
+      let percentage = ((present / total) * 100).toFixed(2);
+
+      let message = "";
+      if (percentage < desired) {
+        // Need to attend more
+        let needed = Math.ceil(((desired * total) - (100 * present)) / (100 - desired));
+        message = `
+          Current % : <b>${percentage}%</b><br>
+          Absent : <b>${absent}</b><br>
+          ❌ You need to attend <b>${needed}</b> more classes to reach ${desired}%.
+        `;
+      } else {
+        // Can bunk some
+        let bunkable = Math.floor((present * 100 / desired) - total);
+        message = `
+          Current % : <b>${percentage}%</b><br>
+          Absent : <b>${absent}</b><br>
+          ✅ You can safely bunk <b>${bunkable}</b> classes and still maintain ${desired}%.
+        `;
+      }
+
+      document.getElementById("resultBox").innerHTML = message;
+    }
+
+    function update(type, delta) {
+      if (type === "total") total = Math.max(0, total + delta);
+      if (type === "present") present = Math.max(0, present + delta);
+      if (type === "desired") desired = Math.max(0, desired + delta);
+      refreshUI();
+    }
+
+    refreshUI();
+  </script>
+</body>
+</html>

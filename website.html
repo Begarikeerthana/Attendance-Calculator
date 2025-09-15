@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+    h1 { background: purple; color: white; padding: 15px; }
+    input { width: 250px; height: 40px; margin: 15px; font-size: 16px; padding: 5px; }
+    .btn { background: purple; color: white; border: none; padding: 12px 25px; margin: 15px; cursor: pointer; font-size: 16px; border-radius: 5px; }
+    .btn:hover { background: darkviolet; }
+  </style>
+</head>
+<body>
+  <h1>Attendance Calculator</h1>
+  <img src="classroom.jpg" width="300"><br><br>
+
+  <input type="number" id="total" placeholder="Total Classes"><br>
+  <input type="number" id="present" placeholder="Present Classes"><br>
+  <input type="number" id="desired" placeholder="Desired %"><br>
+
+  <button class="btn" onclick="clearForm()">CLEAR</button>
+  <button class="btn" onclick="calculate()">CALCULATE</button>
+
+  <script>
+    function clearForm() {
+      document.getElementById('total').value = "";
+      document.getElementById('present').value = "";
+      document.getElementById('desired').value = "";
+    }
+
+    function calculate() {
+      const total = document.getElementById('total').value;
+      const present = document.getElementById('present').value;
+      const desired = document.getElementById('desired').value;
+
+      // Save values in localStorage
+      localStorage.setItem("total", total);
+      localStorage.setItem("present", present);
+      localStorage.setItem("desired", desired);
+
+      // Redirect to buttons.html
+      window.location.href = "buttons.html";
+    }
+  </script>
+</body>
+</html>
+
+
+
